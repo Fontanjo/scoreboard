@@ -14,7 +14,11 @@ public class CountdownTimer : MonoBehaviour
 
     public bool timeRunning = false;
 
-    private List<Period> StandardPeriod4L = new List<Period>(){new Period(20, 1, false), new Period(5, 1, true), new Period(20, 2, false)}; 
+    private List<Period> StandardPeriod4L = new List<Period>(){
+        new Period(5, 1, true), 
+        new Period(20, 1, false), 
+        new Period(5, 1, true), 
+        new Period(20, 2, false)}; 
 
     private List<Period> GamePlan = new List<Period>();
 
@@ -94,7 +98,14 @@ public class CountdownTimer : MonoBehaviour
     {
         if (periodText != null)
         {
-            periodText.text = "" + GamePlan[currentPeriod].number;
+            if (GamePlan[currentPeriod].isBreak)
+            {
+                periodText.text = "break";
+            }
+            else
+            {
+                periodText.text = "" + GamePlan[currentPeriod].number;
+            }
         }
     }
 
@@ -117,14 +128,24 @@ public class CountdownTimer : MonoBehaviour
             // Get infos on next period
             Period nextPeriod = GamePlan[currentPeriod];
 
+            // If it is a break, run immediately. Otherwise not.
+            hasTimerReachedZero = false;
+            timeRunning = nextPeriod.isBreak;
+
             // Set new counter
             timer = nextPeriod.minutes * 60f;
             UpdateTimerText();
             UpdatePeriodText();
+            UpdateRedDots();
+        }
+    }
 
-            // If it is a break, run immediately. Otherwise not.
-            timeRunning = nextPeriod.isBreak;
-            hasTimerReachedZero = false;
+    public void ManuallyEndBreak()
+    {
+        // Allow to manually end break (function to be attached to a button)
+        if (GamePlan[currentPeriod].isBreak)
+        {
+            EndPeriod();
         }
     }
 
@@ -132,6 +153,11 @@ public class CountdownTimer : MonoBehaviour
     {
         timeRunning = !timeRunning;
 
+        UpdateRedDots();
+    }
+
+    public void UpdateRedDots()
+    {
         if (redDots != null)
         {
             // Activate/deactivate dots showing when time is paused

@@ -53,8 +53,6 @@ public class CountdownTimer : MonoBehaviour
         UpdatePeriodText();
 
         timeRunning = false;
-
-        Debug.Log(StandardPeriod4L[0]);
     }
 
     void Update()
@@ -72,6 +70,11 @@ public class CountdownTimer : MonoBehaviour
 
             // Update the UI text
             UpdateTimerText();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            ToggleTimerRunning();
         }
     }
 

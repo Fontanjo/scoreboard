@@ -10,6 +10,8 @@ public class CountdownTimer : MonoBehaviour
     public TMP_Text countdownText, periodText;
     private float timer;
 
+    public AudioSource horn_audio;
+
     public List<GameObject> redDots;
 
     public Penalties HomePenalties, GuestPenalties;
@@ -28,7 +30,7 @@ public class CountdownTimer : MonoBehaviour
     public bool timeRunning = false;
 
     private List<Period> StandardPeriod4L = new List<Period>(){
-        new Period(5, 1, true), 
+        //new Period(5, 1, true), 
         new Period(20, 1, false), 
         new Period(5, 1, true), 
         new Period(20, 2, false)}; 
@@ -258,11 +260,8 @@ public class CountdownTimer : MonoBehaviour
 
     void EndPeriod()
     {
-        //
-        //
-        // TODO play sirene sound
-        // 
-        //
+        // Play sirene sound
+        PlayHorn();
 
         // Code to execute when the timer reaches 0
         Debug.Log("End of period/break");
@@ -310,5 +309,10 @@ public class CountdownTimer : MonoBehaviour
             // Activate/deactivate dots showing when time is paused
             redDots.ForEach(i => i.SetActive(!timeRunning));
         }
+    }
+
+    public void PlayHorn()
+    {
+        horn_audio.Play();
     }
 }

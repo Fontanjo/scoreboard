@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
+
 
 public class CountdownTimer : MonoBehaviour
 {
@@ -15,7 +17,11 @@ public class CountdownTimer : MonoBehaviour
 
     public List<TMP_Text> homePenaltiesText, homePenaltiesNumbersText;
 
+    public List<Button> homePenaltiesButtons;
+
     public List<TMP_Text> guestPenaltiesText, guestPenaltiesNumbersText;
+
+    public List<Button> guestPenaltiesButtons;
 
     private bool hasTimerReachedZero = false;
 
@@ -150,11 +156,17 @@ public class CountdownTimer : MonoBehaviour
                     // Display the time in XX:YY format
                     homePenaltiesText[i].text = string.Format("{0:00}:{1:00}", minutes, seconds);
                     homePenaltiesNumbersText[i].text = homePenalties[i].nb;
+
+                    // Show the button to remove the penalty
+                    homePenaltiesButtons[i].gameObject.SetActive(true);
                 }
                 else
                 {
                     homePenaltiesText[i].text = "";
                     homePenaltiesNumbersText[i].text = "";
+
+                    // Hide the button to remove the penalty
+                    homePenaltiesButtons[i].gameObject.SetActive(false);
                 }
             }
         }
@@ -194,11 +206,17 @@ public class CountdownTimer : MonoBehaviour
                     // Display the time in XX:YY format
                     guestPenaltiesText[i].text = string.Format("{0:00}:{1:00}", minutes, seconds);
                     guestPenaltiesNumbersText[i].text = guestPenalties[i].nb;
+
+                    // Show the button to remove the penalty
+                    guestPenaltiesButtons[i].gameObject.SetActive(true);
                 }
                 else
                 {
                     guestPenaltiesText[i].text = "";
                     guestPenaltiesNumbersText[i].text = "";
+
+                    // Hide the button to remove the penalty
+                    guestPenaltiesButtons[i].gameObject.SetActive(false);
                 }
             }
         }

@@ -67,6 +67,30 @@ public class Penalties : MonoBehaviour
         p_time.text = "";
     }
 
+    public void RemovePenalty0()
+    {
+        if (penalties.Count >= 1)
+        {
+            penalties.RemoveAt(0);
+        }
+    }
+
+    public void RemovePenalty1()
+    {
+        if (penalties.Count >= 2)
+        {
+            penalties.RemoveAt(1);
+        }
+    }
+
+    public void RemovePenalty2()
+    {
+        if (penalties.Count >= 3)
+        {
+            penalties.RemoveAt(2);
+        }
+    }
+
     public List<Penalty> GetPenalties()
     {
         return penalties;

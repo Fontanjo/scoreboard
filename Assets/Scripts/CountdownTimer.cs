@@ -10,6 +10,13 @@ public class CountdownTimer : MonoBehaviour
 
     public List<GameObject> redDots;
 
+    public Penalties HomePenalties, GuestPenalties;
+    private List<Penalties.Penalty> homePenalties, guestPenalties;
+
+    public List<TMP_Text> homePenaltiesText, homePenaltiesNumbersText;
+
+    public List<TMP_Text> guestPenaltiesText, guestPenaltiesNumbersText;
+
     private bool hasTimerReachedZero = false;
 
     public bool timeRunning = false;
@@ -48,18 +55,40 @@ public class CountdownTimer : MonoBehaviour
             GamePlan = StandardPeriod4L;
         }
 
+        // Get reference to the penalties lists
+        if (HomePenalties != null)
+        {
+            homePenalties = HomePenalties.GetPenalties();
+        }
+        if (GuestPenalties != null)
+        {
+            guestPenalties = GuestPenalties.GetPenalties();
+        }
+
+        // Set initial values
         timer = GamePlan[currentPeriod].minutes * 60f; 
         UpdateTimerText();
         UpdatePeriodText();
+        UpdatePenalties(0);
 
         timeRunning = false;
+        hasTimerReachedZero = false;
     }
 
     void Update()
     {
         if (!hasTimerReachedZero && timeRunning)
         {
-            timer -= Time.deltaTime;
+            float deltaTime = Time.deltaTime;
+            timer -= deltaTime;
+
+            // Update penalties (if it's not the break)
+            if (!GamePlan[currentPeriod].isBreak)
+            {
+                UpdatePenalties(deltaTime);
+            }
+
+            // Update timer
             if (timer <= 0f)
             {
                 timer = 0f;
@@ -75,6 +104,103 @@ public class CountdownTimer : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             ToggleTimerRunning();
+        }
+    }
+
+    // Used from buttons creating a new penalties
+    //  Needed to show penalties added during breaks
+    public void PrintPenalties()
+    {
+        UpdatePenalties(0);
+    }
+
+    private void UpdatePenalties(float deltaTime)
+    {
+        if (homePenalties != null)
+        {
+            // Decrease values
+            for (int i = 0; i < homePenalties.Count; i++)
+            {
+                // Penalty is a mutable struct, so we need this trick
+                //  since homePenalty[i] returns a copy of the actual object
+                Penalties.Penalty tmp = homePenalties[i];
+                tmp.time -= deltaTime;
+                homePenalties[i] = tmp;
+
+                if (tmp.time <= 0)
+                {
+                    homePenalties.Remove(homePenalties[i]);
+                }
+            }
+
+            // Show 3 penalties
+            for (int i = 0; i < 3; i++)
+            {
+                if (i < homePenalties.Count)
+                {
+                    float time = homePenalties[i].time;
+                    int minutes = Mathf.FloorToInt(time / 60f);
+                    int seconds = Mathf.CeilToInt(time % 60f);
+                    if (seconds == 60)
+                    {
+                        seconds = 0;
+                        minutes += 1;
+                    }
+
+                    // Display the time in XX:YY format
+                    homePenaltiesText[i].text = string.Format("{0:00}:{1:00}", minutes, seconds);
+                    homePenaltiesNumbersText[i].text = homePenalties[i].nb;
+                }
+                else
+                {
+                    homePenaltiesText[i].text = "";
+                    homePenaltiesNumbersText[i].text = "";
+                }
+            }
+        }
+
+
+        if (guestPenalties != null)
+        {
+            // Decrease values
+            for (int i = 0; i < guestPenalties.Count; i++)
+            {
+                // Penalty is a mutable struct, so we need this trick
+                //  since homePenalty[i] returns a copy of the actual object
+                Penalties.Penalty tmp = guestPenalties[i];
+                tmp.time -= deltaTime;
+                guestPenalties[i] = tmp;
+
+                if (tmp.time <= 0)
+                {
+                    guestPenalties.Remove(guestPenalties[i]);
+                }
+            }
+
+            // Show 3 penalties
+            for (int i = 0; i < 3; i++)
+            {
+                if (i < guestPenalties.Count)
+                {
+                    float time = guestPenalties[i].time;
+                    int minutes = Mathf.FloorToInt(time / 60f);
+                    int seconds = Mathf.CeilToInt(time % 60f);
+                    if (seconds == 60)
+                    {
+                        seconds = 0;
+                        minutes += 1;
+                    }
+
+                    // Display the time in XX:YY format
+                    guestPenaltiesText[i].text = string.Format("{0:00}:{1:00}", minutes, seconds);
+                    guestPenaltiesNumbersText[i].text = guestPenalties[i].nb;
+                }
+                else
+                {
+                    guestPenaltiesText[i].text = "";
+                    guestPenaltiesNumbersText[i].text = "";
+                }
+            }
         }
     }
 

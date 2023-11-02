@@ -313,6 +313,9 @@ public class CountdownTimer : MonoBehaviour
 
     public void PlayHorn()
     {
-        horn_audio.Play();
+        if (!horn_audio.isPlaying)
+        {
+            horn_audio.Play();
+        }
     }
 }

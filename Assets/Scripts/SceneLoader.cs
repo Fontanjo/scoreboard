@@ -1,0 +1,16 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class SceneLoader : MonoBehaviour
+{
+    public TMP_Text homeTeamName, guestTeamName;
+
+    void Start()
+    {
+        homeTeamName.text = PlayerPrefs.GetString("homeTeam");
+
+        guestTeamName.text = PlayerPrefs.GetString("guestTeam");
+    }
+}

@@ -29,9 +29,9 @@ public class Penalties : MonoBehaviour
 
     public void AddNewPenalty()
     {
-        if (penalties.Count >= 3)
+        if (penalties.Count >= 4)
         {
-            Debug.Log("Can not add more then 3 penalties at the same time for each team");
+            Debug.Log("Can not add more then 4 penalties at the same time for each team");
             return;
         }
         
@@ -88,6 +88,14 @@ public class Penalties : MonoBehaviour
         if (penalties.Count >= 3)
         {
             penalties.RemoveAt(2);
+        }
+    }
+
+    public void RemovePenalty3()
+    {
+        if (penalties.Count >= 4)
+        {
+            penalties.RemoveAt(3);
         }
     }
 

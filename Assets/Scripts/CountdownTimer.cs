@@ -141,8 +141,8 @@ public class CountdownTimer : MonoBehaviour
                 }
             }
 
-            // Show 3 penalties
-            for (int i = 0; i < 3; i++)
+            // Show 4 penalties
+            for (int i = 0; i < 4; i++)
             {
                 if (i < homePenalties.Count)
                 {
@@ -191,8 +191,8 @@ public class CountdownTimer : MonoBehaviour
                 }
             }
 
-            // Show 3 penalties
-            for (int i = 0; i < 3; i++)
+            // Show 4 penalties
+            for (int i = 0; i < 4; i++)
             {
                 if (i < guestPenalties.Count)
                 {

@@ -14,6 +14,8 @@ public class CountdownTimer : MonoBehaviour
 
     public List<GameObject> redDots;
 
+    public Button skipBreakButton;
+
     public Penalties HomePenalties, GuestPenalties;
     private List<Penalties.Penalty> homePenalties, guestPenalties;
 
@@ -31,9 +33,9 @@ public class CountdownTimer : MonoBehaviour
 
     private List<Period> StandardPeriod4L = new List<Period>(){
         //new Period(5, 1, true), 
-        new Period(20, 1, false), 
-        new Period(5, 1, true), 
-        new Period(20, 2, false)}; 
+        new Period(20 * 60, 1, false), 
+        new Period(5 * 60, 1, true), 
+        new Period(20 * 60, 2, false)}; 
 
     private List<Period> GamePlan = new List<Period>();
 
@@ -42,15 +44,18 @@ public class CountdownTimer : MonoBehaviour
     // Structure representing one period (or a break)
     public struct Period
     {
-        public int minutes { get; }
+        public int seconds { get; }
         public int number { get; }
         public bool isBreak { get; }
 
-        public Period(int _minutes, int _number, bool _isBreak)
+        public bool isTimeOut {get; }
+
+        public Period(int _seconds, int _number, bool _isBreak, bool _isTimeOut = false)
         {
-            minutes = _minutes;
+            seconds = _seconds;
             number = _number;
             isBreak = _isBreak;
+            isTimeOut = _isTimeOut;
         }
     } 
 
@@ -74,10 +79,11 @@ public class CountdownTimer : MonoBehaviour
         }
 
         // Set initial values
-        timer = GamePlan[currentPeriod].minutes * 60f; 
+        timer = GamePlan[currentPeriod].seconds * 1f; 
         UpdateTimerText();
         UpdatePeriodText();
         UpdatePenalties(0);
+        UpdateButtons();
 
         timeRunning = false;
         hasTimerReachedZero = false;
@@ -249,7 +255,14 @@ public class CountdownTimer : MonoBehaviour
         {
             if (GamePlan[currentPeriod].isBreak)
             {
-                periodText.text = "break";
+                if (GamePlan[currentPeriod].isTimeOut)
+                {
+                    periodText.text = "Time Out";
+                }
+                else
+                {
+                    periodText.text = "break";
+                }
             }
             else
             {
@@ -258,10 +271,10 @@ public class CountdownTimer : MonoBehaviour
         }
     }
 
-    void EndPeriod()
+    void EndPeriod(bool playHorn = true)
     {
         // Play sirene sound
-        PlayHorn();
+        if (playHorn){PlayHorn();}
 
         // Code to execute when the timer reaches 0
         Debug.Log("End of period/break");
@@ -274,21 +287,54 @@ public class CountdownTimer : MonoBehaviour
             // Get infos on next period
             Period nextPeriod = GamePlan[currentPeriod];
 
-            // If it is a break, run immediately. Otherwise not.
+            // If it is a break and not a TimeOut, run immediately. Otherwise not.
             hasTimerReachedZero = false;
-            timeRunning = nextPeriod.isBreak;
+            timeRunning = nextPeriod.isBreak && !nextPeriod.isTimeOut;
 
             // Set new counter
-            timer = nextPeriod.minutes * 60f;
+            timer = nextPeriod.seconds * 1f;
             UpdateTimerText();
             UpdatePeriodText();
             UpdateRedDots();
+            UpdateButtons();
         }
+    }
+
+    public void SetTimeOut()
+    {
+        if (GamePlan[currentPeriod].isBreak)
+        {
+            return; // Time out not possible during a break or another time out
+        }
+
+        // Get info of current period
+        int remaining_time = Mathf.FloorToInt(timer); // TODO use float for Period obj
+        int period_num = GamePlan[currentPeriod].number;
+        bool is_break = false; // Time out during break not allowed
+        bool is_time_out = false; // Time out during time out not allowed
+
+        Period next_period = new Period(remaining_time, period_num, is_break, is_time_out);
+        Period time_out_period = new Period(30, 0, true, true);
+
+        // Add the rest of the current period just after the current one
+        GamePlan.Insert(currentPeriod + 1, next_period);
+        // Add the time out period just after the current one, i.e. just before the rest of it
+        GamePlan.Insert(currentPeriod + 1, time_out_period);
+
+        foreach (Period p in GamePlan)
+        {
+            Debug.Log("" + p.seconds + " - " + p.number + " - " + p.isBreak + " - " + p.isTimeOut);
+        }
+        EndPeriod(false);
+
+//        Debug.Log(remaining_time);
+//        Debug.Log("Time out");
     }
 
     public void ManuallyEndBreak()
     {
         // Allow to manually end break (function to be attached to a button)
+        // Also works for time outs
         if (GamePlan[currentPeriod].isBreak)
         {
             EndPeriod();
@@ -308,6 +354,16 @@ public class CountdownTimer : MonoBehaviour
         {
             // Activate/deactivate dots showing when time is paused
             redDots.ForEach(i => i.SetActive(!timeRunning));
+        }
+    }
+
+    public void UpdateButtons()
+    {
+        if (skipBreakButton != null)
+        {
+            skipBreakButton.interactable = GamePlan[currentPeriod].isBreak;
+            //skipBreakButton.gameObject.SetActive(GamePlan[currentPeriod].isBreak);
+            Debug.Log(skipBreakButton.enabled);
         }
     }
 

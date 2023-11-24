@@ -12,5 +12,7 @@ public class SceneLoader : MonoBehaviour
         homeTeamName.text = PlayerPrefs.GetString("homeTeam");
 
         guestTeamName.text = PlayerPrefs.GetString("guestTeam");
+
+        Application.runInBackground = true;
     }
 }

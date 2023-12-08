@@ -7,6 +7,14 @@ public class GameStarter : MonoBehaviour
     public TMP_InputField homeTeam, guestTeam;
 
     
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Return))
+        {
+            Debug.Log("Return key was pressed.");
+            StartGame();
+        }
+    }
 
 
     public void StartGame()

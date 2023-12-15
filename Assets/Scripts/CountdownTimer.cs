@@ -7,7 +7,8 @@ using TMPro;
 
 public class CountdownTimer : MonoBehaviour
 {
-    public TMP_Text countdownText, periodText;
+    public TMP_Text countdownText, periodText, increasingCountdownText;
+
     private float timer;
 
     public AudioSource horn_audio;
@@ -247,6 +248,21 @@ public class CountdownTimer : MonoBehaviour
 
         // Display the timer in XX:YY format
         countdownText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+
+        // Update inverted time
+        if (!GamePlan[currentPeriod].isBreak){
+            int maxMinutes = (int) (GamePlan[currentPeriod].seconds / 60f);
+
+            int upMinutes = maxMinutes - minutes - 1;
+            int upSeconds = 60 - seconds;
+            if (seconds == 0)
+            {
+                upSeconds = 0;
+                upMinutes += 1;
+            }
+        
+            increasingCountdownText.text = string.Format("{0:00}:{1:00}", upMinutes, upSeconds);
+        }
     }
 
     void UpdatePeriodText()

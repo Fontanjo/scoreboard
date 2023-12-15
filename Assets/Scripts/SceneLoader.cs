@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class SceneLoader : MonoBehaviour
@@ -10,6 +11,7 @@ public class SceneLoader : MonoBehaviour
     public Texture2D cursorTexture;
     public CursorMode cursorMode = CursorMode.Auto;
     public Vector2 hotSpot = Vector2.zero;
+
 
     void Start()
     {
@@ -21,7 +23,16 @@ public class SceneLoader : MonoBehaviour
 
         if (cursorTexture != null)
         {
-            cursorTexture = Resize(cursorTexture, 50, 50);
+            int w = 32;
+            int h = 32;
+
+            // Copy the target size from an object
+            // if (cursorTargetSize != null){
+            //     w = (int) cursorTargetSize.GetComponent<RectTransform>().rect.width;
+            //     h = (int) cursorTargetSize.GetComponent<RectTransform>().rect.height;
+            // }
+
+            cursorTexture = Resize(cursorTexture, w, h);
             // Center the cursor
             hotSpot = new Vector2(cursorTexture.width / 2f, cursorTexture.height / 2f);
             
@@ -32,7 +43,7 @@ public class SceneLoader : MonoBehaviour
 
     Texture2D Resize(Texture2D texture2D, int targetX, int targetY)
     {
-        RenderTexture rt=new RenderTexture(targetX, targetY,24);
+        RenderTexture rt=new RenderTexture(targetX, targetY, 24);
         RenderTexture.active = rt;
         Graphics.Blit(texture2D,rt);
         Texture2D result=new Texture2D(targetX,targetY);

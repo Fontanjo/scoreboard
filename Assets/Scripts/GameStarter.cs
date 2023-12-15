@@ -11,7 +11,6 @@ public class GameStarter : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            Debug.Log("Return key was pressed.");
             StartGame();
         }
     }

@@ -51,12 +51,17 @@ public class CountdownTimer : MonoBehaviour
 
         public bool isTimeOut {get; }
 
-        public Period(int _seconds, int _number, bool _isBreak, bool _isTimeOut = false)
+        public int originalLength {get; }
+
+        public Period(int _seconds, int _number, bool _isBreak, bool _isTimeOut = false, int _originalLength = -1)
         {
             seconds = _seconds;
             number = _number;
             isBreak = _isBreak;
             isTimeOut = _isTimeOut;
+            // If not specified, original length is the starting time
+            // Necessary for partial periods after time outs
+            originalLength = _originalLength != -1 ? _originalLength : _seconds;
         }
     } 
 
@@ -251,7 +256,8 @@ public class CountdownTimer : MonoBehaviour
 
         // Update inverted time
         if (!GamePlan[currentPeriod].isBreak){
-            int maxMinutes = (int) (GamePlan[currentPeriod].seconds / 60f);
+            // int maxMinutes = (int) (GamePlan[currentPeriod].seconds / 60f); // After timeout, this will be wrong
+            int maxMinutes = (int) (GamePlan[currentPeriod].originalLength / 60f);
 
             int upMinutes = maxMinutes - minutes - 1;
             int upSeconds = 60 - seconds;
@@ -328,8 +334,9 @@ public class CountdownTimer : MonoBehaviour
         int period_num = GamePlan[currentPeriod].number;
         bool is_break = false; // Time out during break not allowed
         bool is_time_out = false; // Time out during time out not allowed
+        int original_length = GamePlan[currentPeriod].originalLength;
 
-        Period next_period = new Period(remaining_time, period_num, is_break, is_time_out);
+        Period next_period = new Period(remaining_time, period_num, is_break, is_time_out, original_length);
         Period time_out_period = new Period(30, 0, true, true);
 
         // Add the rest of the current period just after the current one

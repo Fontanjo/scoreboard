@@ -45,7 +45,7 @@ Welcome to the Scoreboard project! This program, built with Unity, serves as a s
    - Insert team names, then press enter (or click on the green button)
    - Use the console screen to control the game.
    - If the display screen and the console are inverted, click on the "Invert displays" button:
-   
+
    <img src="./Figures/invert_displays.drawio.png" width="200">
    <!-- ![Invert Displays](./Figures/invert_displays.drawio.png) -->
 
@@ -54,6 +54,7 @@ Welcome to the Scoreboard project! This program, built with Unity, serves as a s
 - **Maximum Contemporary Penalties:** 4
 - **Keyboard Shortcuts:**
   - Start/stop timer: Spacebar
+  - Quit: Esc
 
 ## Building from Source
 

@@ -15,7 +15,9 @@ $zip = "dist\UniScore-$version-windows-portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path dist\UniScore -DestinationPath $zip
 
-$iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") |
-    Where-Object { Test-Path $_ } | Select-Object -First 1
+$iscc = foreach ($base in "$env:LOCALAPPDATA\Programs", ${env:ProgramFiles(x86)}, $env:ProgramFiles) {
+    foreach ($v in 7, 6) { Join-Path $base "Inno Setup $v\ISCC.exe" }
+}
+$iscc = $iscc | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($iscc) { & $iscc "/DAppVersion=$version" packaging\installer.iss }
 else { Write-Host "Inno Setup not found: skipped the installer (the portable zip is complete)." }

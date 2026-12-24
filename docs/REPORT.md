@@ -20,7 +20,7 @@ Nothing was taken from the old repository.
 | Publishable on GitHub | done | MIT licence for the code; the only third-party asset is the horn recording (CC BY 4.0, credited); no fonts, images or federation branding |
 | Works offline / bad connection | done | Network only for the optional import, always in a background thread with a socket timeout, a hard deadline and a UI watchdog |
 | Executable | done | `dist\UniScore\UniScore.exe` and a 25 MB portable zip |
-| Installer | prepared, not built | The Inno Setup script is ready; Inno Setup is not installed on this PC |
+| Installer | done | Built with Inno Setup 7; silent install, self-test of the installed exe and uninstall all passed |
 | swiss unihockey connection | partly | Read-only import of teams, logos and competition works. Writing to the official game report is not possible (no public interface) |
 
 ## How it was verified
@@ -90,6 +90,6 @@ but only Windows was run).
 
 ## Ideas for later
 
-Installer and auto-update, German and French, shots-on-goal counters, a
+Auto-update, German and French, shots-on-goal counters, a
 remote control from a phone, and – if the federation ever opens it – sending
 events to the official game report.

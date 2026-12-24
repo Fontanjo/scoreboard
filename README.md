@@ -30,8 +30,14 @@ projector, TV or monitor – shows the scoreboard to players and spectators.
 
 ## Install (Windows)
 
-Download `UniScore-x.y.z-windows-portable.zip` from the releases, unzip it
-anywhere and start `UniScore.exe`. Nothing else is needed – no Python, no internet.
+From the [releases](https://github.com/Fontanjo/scoreboard/releases/latest), either:
+
+- run `UniScore-x.y.z-setup.exe` – installs for the current user, no administrator
+  rights needed, adds a Start menu entry and an uninstaller; or
+- download `UniScore-x.y.z-windows-portable.zip`, unzip it anywhere and start
+  `UniScore.exe`.
+
+Nothing else is needed – no Python, no internet.
 
 ## Use
 
@@ -152,4 +158,4 @@ mostra il tabellone a giocatori e pubblico.
 - **Italiano e inglese**, cinque temi per lo schermo pubblico, rapporto di gara
   (HTML + CSV) per il segretario.
 
-Installazione: scaricare lo zip, estrarlo e avviare `UniScore.exe`.
+Installazione: eseguire `UniScore-x.y.z-setup.exe`, oppure scaricare lo zip, estrarlo e avviare `UniScore.exe`.
